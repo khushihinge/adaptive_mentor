@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Adaptive Mentor Admin Portal</title>
+    <style>
+         body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+	    overflow-x: hidden;
+            font-family: Arial, sans-serif;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        nav {
+            color: #ADD8E6;
+            background-color: #0e1156;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        .logo img {
+            height: 40px;
+            width: 40px;
+            margin-right: 10px;
+        }
+        .logo h1 {
+            color: white;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        nav ul li {
+            display: inline;
+            margin-right: 15px;
+        }
+        nav ul li a {
+            color: #f6a06e;
+            text-decoration: none;
+            padding: 10px 20px;
+        }
+        nav ul li a:hover {
+            background-color:#aed6f1;
+            color: black;
+        }
+
+        .container {
+            padding: 2rem;
+            display: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .active {
+            display: block;
+        }
+
+        /* Home Section Background Image */
+        #home.active {
+            background-image: url('am5.jpg'); /* Replace with the path to your image */
+            background-size: cover;
+            background-position: center;
+            color: #edbb99;
+            height: calc(100vh - 130px); /* Adjust for nav height */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column; /* Center content vertically */
+        }
+
+        h1, h2 {
+            color: #0e1156;
+        }
+
+        h1.welcome {
+            font-size: 2.5rem;
+            color: #0e1156;
+            margin-top: 3rem;
+            text-align: left;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            margin: 1rem 0;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+
+        .card-header {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #0e1156;
+        }
+
+        .btn {
+            background-color: #0e1156;
+            color: #f5b892;
+            padding: 1rem 1rem;
+            border: 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+	    margin: 10px;
+        }
+
+        .btn:hover {
+            background-color: #f5b892;
+            color: #0e1156;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        table th, table td {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #0e1156;
+            color: #f5b892;
+        }
+
+
+	.overview {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .overview-item {
+            background-color: #0e1156;
+            color: #f5b892;
+            padding: 1rem;
+            border-radius: 8px;
+            flex: 1;
+            text-align: center;
+        }
+
+
+        /* Footer Styling */
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 100vh;
+        }
+        
+	footer {
+    	   background-color: #0e1156;
+           color: white;
+    	   text-align: center;
+    	   padding: 20px;
+    	   width: 100%;
+    	   font-size: 0.75rem;
+    	   margin-top: auto; /* Ensure footer stays at the bottom */
+	}
+
+        footer p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        footer a {
+            color: #eb984e;
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: #aed6f1;
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+ <nav>
+        <div class="logo">
+            <img src="logo4.jpg" alt="Logo"> <!-- Replace 'logo.png' with the path to your logo -->
+            <h1 style="color: #e88d59;">Adaptive Mentor</h1>
+        </div>
+        <ul>
+            <li><a href="#" onclick="showTab('home')">Home</a></li>
+            <li><a href="#" onclick="showTab('dashboard')">Dashboard</a></li>
+            <li><a href="#" onclick="showTab('students')">Students</a></li>
+            <li><a href="#" onclick="showTab('courses')">Courses</a></li>
+            <li><a href="#" onclick="showTab('counsellors')">Counsellors</a></li>    
+            <li><a href="#" onclick="showTab('logout')">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Updated Homepage -->
+    <div id="home" class="container active">
+        <h1 class="welcome" style="color: #edbb99;">Welcome Admin</h1>
+        <h3 style="color: #edbb99;">Manage your platform efficiently and enhance the learning experience for students.</h3>
+    </div>
+
+    
+
+    <!-- Dashboard Section -->
+    <div id="dashboard" class="container">
+        <h1>Admin Dashboard</h1>
+        <div class="card">
+            <div class="card-header">Website Overview</div>
+            <div class="overview">
+    <div class="overview-item">
+        <h3>Total Students</h3>
+        <p id="totalStudents">Loading...</p>
+    </div>
+    <div class="overview-item">
+        <h3>Total Courses</h3>
+        <p id="totalCourses">Loading...</p>
+    </div>
+    <div class="overview-item">
+        <h3>Registered Counsellors</h3>
+        <p id="totalCounsellors">Loading...</p>
+    </div>
+    <div class="overview-item">
+        <h3>Attendance Rate</h3>
+        <p id="attendanceRate">Loading...</p>
+    </div>
+</div>
+	<button class="btn" onclick="saveDashboardDetails()">Save Details</button>
+        </div>
+        <div class="card">
+            <h2>Recent Activity</h2>
+            <p><strong>Last Login:</strong> 2024-11-10</p>
+            <p><strong>Pending Student Approvals:</strong> 3</p>
+            <p><strong>New Enrollments:</strong> 5 in the past week</p>
+        </div>
+        <div class="card">
+            <h2>Quick Links</h2>
+            <ul>
+                <li><a href="#" onclick="showTab('students')">Manage Students</a></li>
+                <li><a href="#" onclick="showTab('courses')">Manage Courses</a></li>
+                <li><a href="#" onclick="showTab('counsellors')">Manage Counsellors</a></li>
+            </ul>
+        </div>
+    </div>
+
+
+    <!-- Students Section -->
+    <div id="students" class="container">
+        <h1>Manage Students</h1>
+        <div class="card">
+            <h2>Student Details</h2>
+            <table id="studentTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="studentData"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Courses Section -->
+    <div id="courses" class="container">
+        <h1>Manage Courses</h1>
+        <div class="card">
+            <h2>Course Overview</h2>
+
+	<div style="margin-bottom: 15px;">
+      <input type="text" id="courseName" placeholder="Course Name" />
+      <input type="text" id="courseDesc" placeholder="Course Description" />
+      <input type="number" id="mentorCount" placeholder="Counsellors Assigned" min="0" />
+      <input type="number" id="studentCount" placeholder="Enrolled Students" min="0" />
+      <button class="btn" onclick="addCourse()">Add Course</button>
+    </div>
+
+
+
+            <table id="courseTable">
+                <thead>
+                    <tr>
+                        <th>Course Name</th>
+                        <th>Course Description</th>
+                        <th>Counsellors Assigned</th>
+                        <th>Enrolled Students</th>
+			<th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="courseBody"> 
+		</tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Counsellors Section -->
+    <div id="counsellors" class="container">
+        <h1>Manage Counsellors</h1>
+        <div class="card">
+            <h2>Counsellor Overview</h2>
+
+
+	<!-- Add Counsellor Form -->
+<div style="margin-bottom: 15px;">
+  <input type="text" id="fullName" placeholder="Full Name" />
+  <input type="text" id="subject" placeholder="Subject" />
+  <input type="number" step="0.1" id="rating" placeholder="Rating" />
+  <input type="text" id="username" placeholder="Username" />
+  <input type="email" id="email" placeholder="Email" />
+  <input type="password" id="password" placeholder="Password" />
+  <button class="btn" onclick="addCounsellor()">Add Counsellor</button>
+</div>
+
+            <table id="counsellorTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Subject</th>
+                    <th>Rating</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="counsellorBody">
+                <!-- Counsellors will be loaded here -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+    <!-- Logout Section -->
+    <div id="logout" class="container">
+        <h1>Logout</h1>
+        <p>You have been logged out successfully. <a href="login.html">Login Again</a></p>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Adaptive Mentor. All rights reserved.</p>
+        <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </footer>
+</div>
+    <script>
+        function showTab(tab) {
+            const tabs = document.querySelectorAll('.container');
+            tabs.forEach(t => t.classList.remove('active'));
+            document.getElementById(tab).classList.add('active');
+        }
+
+	function removeRow(button) {
+            const row = button.parentElement.parentElement;
+            row.parentElement.removeChild(row);
+        }
+
+
+        function addCourseRow() {
+            const table = document.getElementById('courseTable').getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+            newRow.innerHTML = `
+                <td contenteditable="true">New Course</td>
+                <td contenteditable="true">0</td>
+                <td contenteditable="true">0</td>
+                <td><button class="btn" onclick="removeRow(this)">Remove</button></td>
+            `;
+        }
+
+        function addCounsellorRow() {
+            const table = document.getElementById('counsellorTable').getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+            newRow.innerHTML = `
+                <td contenteditable="true">New Counsellor</td>
+                <td contenteditable="true">5.0</td>
+                <td><button class="btn" onclick="removeRow(this)">Remove</button></td>
+            `;
+        }
+
+
+        function saveDashboardDetails() {
+            const totalStudents = document.getElementById('totalStudents').innerText;
+            const attendanceRate = document.getElementById('attendanceRate').innerText;
+            alert(`Saved:\nTotal Students: ${totalStudents}\nAttendance Rate: ${attendanceRate}`);
+        }
+
+
+document.addEventListener("DOMContentLoaded", function() {
+    fetch("get_dashboard_data.php")
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("totalStudents").textContent = data.totalStudents;
+            document.getElementById("totalCourses").textContent = data.totalCourses;
+            document.getElementById("totalCounsellors").textContent = data.totalCounsellors;
+            document.getElementById("attendanceRate").textContent = data.attendanceRate;
+        })
+        .catch(error => {
+            console.error("Error loading dashboard data:", error);
+        });
+});
+
+
+
+
+
+
+
+function fetchDashboardData() {
+    fetch('get_dashboard_data.php')
+        .then(response => response.json())
+        .then(data => {
+            // Update the HTML elements with the fetched data
+            document.getElementById('totalStudents').innerText = data.totalStudents;
+            document.getElementById('totalCourses').innerText = data.totalCourses;
+            document.getElementById('totalCounsellors').innerText = data.totalCounsellors;
+            document.getElementById('attendanceRate').innerText = data.attendanceRate;
+        })
+        .catch(error => console.error('Error fetching dashboard data:', error));
+}
+
+// Call the function when the page loads
+window.onload = fetchDashboardData;
+
+function fetchStudents() {
+    fetch('get_students.php')
+        .then(res => res.json())
+        .then(data => {
+            const tableBody = document.getElementById('studentData');
+            tableBody.innerHTML = '';
+
+            data.forEach(student => {
+                const row = document.createElement('tr');
+
+                row.innerHTML = `
+                    <td>${student.full_name}</td>
+                    <td>${student.course_id}</td>
+                    <td>${student.learning_style}</td>
+                    <td><button class="btn" onclick="deleteStudent(${student.id})">Remove</button></td>
+                `;
+
+                tableBody.appendChild(row);
+            });
+        });
+}
+
+function deleteStudent(id) {
+    if (confirm("Are you sure you want to delete this student from the database?")) {
+        fetch('delete_student.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: 'id=' + id
+        })
+        .then(response => response.text())
+        .then(data => {
+            if (data.trim() === "success") {
+                alert("Student deleted successfully.");
+                fetchStudents();
+            } else {
+                alert("Error deleting student: " + data);
+            }
+        });
+    }
+}
+
+document.addEventListener("DOMContentLoaded", fetchStudents);
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    fetchCourses(); // This should call your PHP and populate the table
+  });
+
+  function fetchCourses() {
+    fetch("fetch_courses.php")
+      .then(response => response.json())
+      .then(data => {
+        const tableBody = document.querySelector("table tbody");
+        tableBody.innerHTML = ""; // Clear the table before adding
+
+        data.forEach(course => {
+          const row = document.createElement("tr");
+
+          row.innerHTML = `
+            <td>${course.course_name}</td>
+            <td>${course.description}</td>
+            <td>${course.counsellors_assigned}</td>
+            <td>${course.enrolled_students}</td>
+            <td><button onclick="deleteCourse(${course.id})">Delete</button></td>
+          `;
+
+          tableBody.appendChild(row);
+        });
+      })
+      .catch(error => console.error("Error fetching courses:", error));
+  }
+
+
+
+
+window.onload = fetchCourses;
+
+function fetchCourses() {
+  fetch("fetch_courses.php")
+    .then((res) => res.json())
+    .then((courses) => {
+      const tbody = document.getElementById("courseBody");
+      tbody.innerHTML = "";
+
+      courses.forEach((course) => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${course.course_name}</td>
+          <td>${course.description}</td>
+          <td>${course.mentor_count ?? 0}</td>
+          <td>${course.student_count ?? 0}</td>
+          <td><button class="btn" onclick="deleteCourse(${course.id})">Delete</button></td>
+        `;
+
+        tbody.appendChild(row);
+      });
+    });
+}
+
+function addCourse() {
+  const name = document.getElementById("courseName").value.trim();
+  const desc = document.getElementById("courseDesc").value.trim();
+  const mentorCount = document.getElementById("mentorCount").value.trim();
+  const studentCount = document.getElementById("studentCount").value.trim();
+
+  if (!name || !desc || mentorCount === "" || studentCount === "") {
+    alert("Please fill in all fields.");
+    return;
+  }
+
+  fetch("add_course.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: `course_name=${encodeURIComponent(name)}&description=${encodeURIComponent(desc)}&mentor_count=${mentorCount}&student_count=${studentCount}`
+  })
+    .then((res) => res.text())
+    .then((data) => {
+      alert(data);
+      fetchCourses();
+      document.getElementById("courseName").value = "";
+      document.getElementById("courseDesc").value = "";
+      document.getElementById("mentorCount").value = "";
+      document.getElementById("studentCount").value = "";
+    });
+}
+
+function deleteCourse(id) {
+  if (confirm("Are you sure you want to delete this course?")) {
+    fetch("delete_course.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: `id=${id}`
+    })
+      .then((res) => res.text())
+      .then((data) => {
+        if (data.trim() === "success") {
+          alert("Course deleted.");
+          fetchCourses();
+        } else {
+          alert("Error deleting course: " + data);
+        }
+      });
+  }
+}
+
+
+
+window.onload = fetchCounsellors; 
+
+function fetchCounsellors() {
+    fetch("fetch_counsellors.php")
+    .then(res => res.json())
+    .then(counsellors => {
+        const tbody = document.getElementById("counsellorBody");
+        tbody.innerHTML = "";
+
+        counsellors.forEach(counsellor => {
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${counsellor.full_name}</td>
+                <td>${counsellor.subject ? counsellor.subject : "N/A"}</td>
+                <td>${counsellor.rating}</td>
+                <td><button class="btn" onclick="deleteCounsellor(${counsellor.id})">Delete</button></td>
+            `;
+
+            tbody.appendChild(row);
+        });
+    });
+}
+
+function addCounsellor() {
+  const fullName = document.getElementById('fullName').value;
+  const subject = document.getElementById('subject').value;
+  const rating = document.getElementById('rating').value;
+  const username = document.getElementById('username').value;
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  fetch('add_counsellor.php', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded'
+    },
+    body: `full_name=${encodeURIComponent(fullName)}&subject=${encodeURIComponent(subject)}&rating=${encodeURIComponent(rating)}&username=${encodeURIComponent(username)}&email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+  })
+  .then(response => response.text())
+  .then(data => {
+    alert(data);
+    location.reload(); // Refresh to show the new counsellor in the table
+  });
+}
+
+function deleteCounsellor(id) {
+    if (confirm("Are you sure you want to delete this counsellor?")) {
+        fetch("delete_counsellor.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: `id=${id}`
+        })
+        .then(res => res.text())
+        .then(data => {
+            if (data.trim() === "success") {
+                alert("Counsellor deleted.");
+                fetchCounsellors();
+            } else {
+                alert("Error deleting counsellor: " + data);
+            }
+        });
+    }
+}
+
+</script>
+</body>
+</html>

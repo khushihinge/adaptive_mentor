@@ -1,0 +1,14 @@
+Delete request received
+ID received: 4
+Student with ID 4 deleted
+Delete request received
+ID received: 4
+Student with ID 4 deleted
+Delete request received
+ID received: 4
+Student with ID 4 deleted
+Delete request received
+Invalid request method
+Delete request received
+ID received: 4
+Student with ID 4 deleted

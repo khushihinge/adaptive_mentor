@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Unit 2: Topic 2</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    body { font-family: Arial, sans-serif; background: #f6f6f6; margin: 0; padding: 20px; }
+    .container { display: flex; flex-direction: column; }
+    .header { font-size: 24px; font-weight: bold; margin-bottom: 10px; }
+    .content { display: flex; }
+    .video-section { flex: 2; }
+    .quiz-section { flex: 1; padding-left: 30px; }
+    iframe { width: 90%; height: 700px; border: none; }
+    .quiz-section h3 { margin-top: 0; }
+    .question { margin-bottom: 20px; }
+    .bottom-nav { display: flex; justify-content: space-between; margin-top: 30px; }
+    .nav-left a, .nav-right a, .quiz-section button {
+      text-decoration: none; color: white; background: navy; padding: 10px 15px;
+      border: none; border-radius: 5px; font-weight: bold; cursor: pointer;
+    }
+    .quiz-section button { margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">Unit 1: Topic 2</div>
+    <div class="content">
+      <div class="video-section">
+        <iframe src="https://www.youtube.com/embed/kqtD5dpn9C8" allowfullscreen></iframe>
+      </div>
+      <div class="quiz-section">
+        <h3>Quiz</h3>
+        
+    <div class="question">
+      <label>Q1. Sample question 1 for Unit?</label><br/>
+      <input type="radio" name="q1" value="a"/> Option A<br/>
+      <input type="radio" name="q1" value="b"/> Option B<br/>
+      <input type="radio" name="q1" value="c"/> Option C<br/>
+      <input type="radio" name="q1" value="d"/> Option D
+    </div>
+    
+    <div class="question">
+      <label>Q2. Sample question 2 for Unit?</label><br/>
+      <input type="radio" name="q2" value="a"/> Option A<br/>
+      <input type="radio" name="q2" value="b"/> Option B<br/>
+      <input type="radio" name="q2" value="c"/> Option C<br/>
+      <input type="radio" name="q2" value="d"/> Option D
+    </div>
+    
+    <div class="question">
+      <label>Q3. Sample question 3 for Unit?</label><br/>
+      <input type="radio" name="q3" value="a"/> Option A<br/>
+      <input type="radio" name="q3" value="b"/> Option B<br/>
+      <input type="radio" name="q3" value="c"/> Option C<br/>
+      <input type="radio" name="q3" value="d"/> Option D
+    </div>
+    
+    <div class="question">
+      <label>Q4. Sample question 4 for Unit?</label><br/>
+      <input type="radio" name="q4" value="a"/> Option A<br/>
+      <input type="radio" name="q4" value="b"/> Option B<br/>
+      <input type="radio" name="q4" value="c"/> Option C<br/>
+      <input type="radio" name="q4" value="d"/> Option D
+    </div>
+    
+    <div class="question">
+      <label>Q5. Sample question 5 for Unit?</label><br/>
+      <input type="radio" name="q5" value="a"/> Option A<br/>
+      <input type="radio" name="q5" value="b"/> Option B<br/>
+      <input type="radio" name="q5" value="c"/> Option C<br/>
+      <input type="radio" name="q5" value="d"/> Option D
+    </div>
+    
+        <button onclick="submitQuiz()">Submit</button>
+        <div id="score"></div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-left">
+        <a href="sample.pdf" download>Download Full PDF</a>
+      </div>
+      <div class="nav-right">
+        <a href="../unit2/index.html">Next</a>
+        <a href="../../student.html">Back to Dashboard</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    function submitQuiz() {
+      let score = 0;
+      const correct = ['b','c','a','d','b'];
+      for (let i = 1; i <= 5; i++) {
+        const selected = document.querySelector('input[name="q'+i+'"]:checked');
+        if (selected && selected.value === correct[i-1]) score++;
+      }
+      document.getElementById("score").innerText = `Your score: ${score}/5`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Unit 4: Javascript Essentials</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    body { font-family: Arial, sans-serif; background: #f6f6f6; margin: 0; padding: 20px; }
+    .container { display: flex; flex-direction: column; }
+    .header { font-size: 24px; font-weight: bold; margin-bottom: 10px; }
+    .content { display: flex; }
+    .video-section { flex: 2; }
+    .quiz-section { flex: 1; padding-left: 30px; }
+    iframe { width: 90%; height: 700px; border: none; }
+    .quiz-section h3 { margin-top: 0; }
+    .question { margin-bottom: 20px; }
+    .bottom-nav { display: flex; justify-content: space-between; margin-top: 30px; }
+    .nav-left a, .nav-right a, .quiz-section button {
+      text-decoration: none; color: white; background: navy; padding: 10px 15px;
+      border: none; border-radius: 5px; font-weight: bold; cursor: pointer;
+    }
+    .quiz-section button { margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">Unit 4: Javascript Essentials</div>
+    <div class="content">
+      <div class="video-section">
+        <iframe src="https://www.youtube.com/embed/htznIeWKgg8?si=OAuiZO4pVbEWd8ed" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="quiz-section">
+        <h3>Quiz</h3>
+        
+    <div class="question">
+      <label>Q1. What keyword declares a constant in JavaScript?</label><br/>
+      <input type="radio" name="q1" value="a"/> A.var<br/>
+      <input type="radio" name="q1" value="b"/> B.let<br/>
+      <input type="radio" name="q1" value="c"/> C.constant<br/>
+      <input type="radio" name="q1" value="d"/> D.const
+    </div>
+    
+    <div class="question">
+      <label>Q2.Which symbol is used for strict equality comparison?</label><br/>
+      <input type="radio" name="q2" value="a"/> A. =<br/>
+      <input type="radio" name="q2" value="b"/> B. ==<br/>
+      <input type="radio" name="q2" value="c"/> C. ===<br/>
+      <input type="radio" name="q2" value="d"/> D. !=
+    </div>
+    
+    <div class="question">
+      <label>Q3.What is the output of typeof "Hello"?</label><br/>
+      <input type="radio" name="q3" value="a"/> A.object<br/>
+      <input type="radio" name="q3" value="b"/> B.text<br/>
+      <input type="radio" name="q3" value="c"/> C.string<br/>
+      <input type="radio" name="q3" value="d"/> D.word
+    </div>
+    
+    <div class="question">
+      <label>Q4. How do you write a function in JavaScript?</label><br/>
+      <input type="radio" name="q4" value="a"/> A. define function()<br/>
+      <input type="radio" name="q4" value="b"/> B. function myFunc()<br/>
+      <input type="radio" name="q4" value="c"/> C. method myFunc()<br/>
+      <input type="radio" name="q4" value="d"/> D. var function = {}
+    </div>
+    
+    <div class="question">
+      <label>Q5. What method adds an item to the end of an array?</label><br/>
+      <input type="radio" name="q5" value="a"/> A. pop()<br/>
+      <input type="radio" name="q5" value="b"/> B. shift()<br/>
+      <input type="radio" name="q5" value="c"/> C. push() <br/>
+      <input type="radio" name="q5" value="d"/> D. unshift()
+    </div>
+    
+        <button onclick="submitQuiz()">Submit</button>
+        <div id="score"></div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-left">
+        <a href="sample.pdf" download>Download Full PDF</a>
+      </div>
+      <div class="nav-right">
+        <a href="../unit5/index.html">Next</a>
+        <a href="../../student.html">Back to Dashboard</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    function submitQuiz() {
+      let score = 0;
+      const correct = ['d','c','c','b','c'];
+      for (let i = 1; i <= 5; i++) {
+        const selected = document.querySelector('input[name="q'+i+'"]:checked');
+        if (selected && selected.value === correct[i-1]) score++;
+      }
+      document.getElementById("score").innerText = `Your score: ${score}/5`;
+    }
+  </script>
+</body>
+</html>

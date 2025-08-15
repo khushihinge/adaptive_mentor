@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Unit 5: Topic 5</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    body { font-family: Arial, sans-serif; background: #f6f6f6; margin: 0; padding: 20px; }
+    .container { display: flex; flex-direction: column; }
+    .header { font-size: 24px; font-weight: bold; margin-bottom: 10px; }
+    .content { display: flex; }
+    .video-section { flex: 2; }
+    .quiz-section { flex: 1; padding-left: 30px; }
+    iframe { width: 90%; height: 700px; border: none; }
+    .quiz-section h3 { margin-top: 0; }
+    .question { margin-bottom: 20px; }
+    .bottom-nav { display: flex; justify-content: space-between; margin-top: 30px; }
+    .nav-left a, .nav-right a, .quiz-section button {
+      text-decoration: none; color: white; background: navy; padding: 10px 15px;
+      border: none; border-radius: 5px; font-weight: bold; cursor: pointer;
+    }
+    .quiz-section button { margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">Unit 5: Building Your First Web Page</div>
+    <div class="content">
+      <div class="video-section">
+        <iframe src="https://www.youtube.com/embed/oFnIe-RpkE4?si=wtwf0iUE1n9t_Ny5" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="quiz-section">
+        <h3>Quiz</h3>
+
+        <div class="question">
+          <label>Q1. What tag is used to link a CSS file to HTML?</label><br/>
+          <input type="radio" name="q1" value="a"/> A. &lt;script src="style.css"&gt;<br/>
+          <input type="radio" name="q1" value="b"/> B. &lt;link rel="stylesheet" href="style.css"&gt;<br/>
+          <input type="radio" name="q1" value="c"/> C. &lt;style link="style.css"&gt;<br/>
+          <input type="radio" name="q1" value="d"/> D. &lt;css href="style.css"&gt;
+        </div>
+
+        <div class="question">
+          <label>Q2. Which HTML tag defines the visible content of the page?</label><br/>
+          <input type="radio" name="q2" value="a"/> A. &lt;meta&gt;<br/>
+          <input type="radio" name="q2" value="b"/> B. &lt;head&gt;<br/>
+          <input type="radio" name="q2" value="c"/> C. &lt;body&gt;<br/>
+          <input type="radio" name="q2" value="d"/> D. &lt;title&gt;
+        </div>
+
+        <div class="question">
+          <label>Q3. What does the action attribute in a form specify?</label><br/>
+          <input type="radio" name="q3" value="a"/> A. Input format<br/>
+          <input type="radio" name="q3" value="b"/> B. JavaScript path<br/>
+          <input type="radio" name="q3" value="c"/> C. Where to send form data<br/>
+          <input type="radio" name="q3" value="d"/> D. Layout of form
+        </div>
+
+        <div class="question">
+          <label>Q4. Which tool is used to inspect and debug websites in Chrome?</label><br/>
+          <input type="radio" name="q4" value="a"/> A. GitHub<br/>
+          <input type="radio" name="q4" value="b"/> B. DevTools<br/>
+          <input type="radio" name="q4" value="c"/> C. File Explorer<br/>
+          <input type="radio" name="q4" value="d"/> D. WebStorm
+        </div>
+
+        <div class="question">
+          <label>Q5. Which hosting platform allows drag-and-drop deployment for static sites?</label><br/>
+          <input type="radio" name="q5" value="a"/> A. Git<br/>
+          <input type="radio" name="q5" value="b"/> B. Netlify<br/>
+          <input type="radio" name="q5" value="c"/> C. Terminal<br/>
+          <input type="radio" name="q5" value="d"/> D. Firebase
+        </div>
+
+        <button onclick="submitQuiz()">Submit</button>
+        <div id="score"></div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-left">
+        <a href="sample.pdf" download>Download Full PDF</a>
+      </div>
+      <div class="nav-right">
+        <a href="../unit1/index.html">Next</a>
+        <a href="../../student.html">Back to Dashboard</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    function submitQuiz() {
+      let score = 0;
+      const correct = ['b','c','c','b','b'];
+      for (let i = 1; i <= 5; i++) {
+        const selected = document.querySelector('input[name="q'+i+'"]:checked');
+        if (selected && selected.value === correct[i-1]) score++;
+      }
+      document.getElementById("score").innerText = `Your score: ${score}/5`;
+    }
+  </script>
+</body>
+</html>
